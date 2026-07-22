@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arbeitszeitrechner Pro V2</title>
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc}button,input{font-family:inherit}.app-bg{min-height:100vh;background:radial-gradient(circle at top left,rgba(37,99,235,.22),transparent 33%),#0f172a;padding:24px}.app-container{max-width:1180px;margin:0 auto}.header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px}.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(59,130,246,.18);color:#bfdbfe;font-size:14px;margin-bottom:12px}h1{margin:0;font-size:44px;letter-spacing:-1px}h2{margin:0;font-size:20px}p{color:#cbd5e1;margin:8px 0 0}.card{background:rgba(15,23,42,.88);border:1px solid #334155;border-radius:20px;box-shadow:0 18px 42px rgba(0,0,0,.28)}.card-content{padding:22px}.clock-card{min-width:245px}.clock-content{display:flex;gap:12px;align-items:center}.clock-text{font-size:28px;font-weight:800}.main-grid{display:grid;grid-template-columns:2fr 1fr;gap:22px}.form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}label{display:flex;flex-direction:column;gap:8px;color:#cbd5e1;font-size:14px}.label-span{display:block;color:#cbd5e1;font-size:14px;margin-bottom:8px}input{width:100%;border:1px solid #475569;background:#0f172a;color:#fff;padding:11px 12px;border-radius:13px;font-size:15px;outline:none}input:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(96,165,250,.16)}button{border:0;border-radius:13px;padding:11px 14px;color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary,.wide-button.primary{background:#2563eb;border:1px solid #60a5fa}.secondary,.wide-button.secondary{background:#334155;border:1px solid #475569}.save{background:#059669}.wide-button{width:100%;height:42px}button:hover{filter:brightness(1.08)}.pause-box{margin-top:18px;padding:16px;border:1px solid #334155;border-radius:18px;background:rgba(2,6,23,.54)}.pause-title{display:flex;justify-content:space-between;align-items:center;gap:16px}.title-with-icon{display:flex;align-items:center;gap:9px}.hint{padding:14px;border:1px dashed #475569;border-radius:14px;background:#0f172a;color:#94a3b8;margin-top:14px}.pause-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}.pause-row{display:grid;grid-template-columns:1fr 1.4fr 1.4fr auto;gap:12px;align-items:end;padding:13px;border:1px solid #334155;border-radius:15px;background:#111827}.pause-name{color:#cbd5e1;font-size:14px;padding-bottom:11px}.delete-button,.record-delete{background:rgba(244,63,94,.16);color:#fecdd3}.note-label{margin-top:18px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.side-column{display:flex;flex-direction:column;gap:22px}.status-row{display:flex;align-items:center;gap:13px;margin-bottom:18px}.status-dot{width:20px;height:20px;border-radius:999px;box-shadow:0 0 22px currentColor}.status-good{background:#10b981;color:#10b981}.status-warn{background:#f59e0b;color:#f59e0b}.status-bad{background:#f43f5e;color:#f43f5e}.status-text{font-size:20px;font-weight:800}.muted{color:#94a3b8}.small{font-size:14px}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result-box,.month-box{background:#111827;border-radius:15px;padding:14px}.result-box div,.month-box div{color:#94a3b8;font-size:13px}.result-box strong,.month-box strong{display:block;margin-top:6px;font-size:18px}.positive{color:#86efac}.negative{color:#fda4af}.info-box{margin-top:14px;padding:14px;border-radius:15px;background:rgba(37,99,235,.13);border:1px solid rgba(96,165,250,.25);color:#dbeafe;line-height:1.65}.text-blue{color:#93c5fd}.text-amber{color:#fcd34d}.month-box{margin:14px 0}.records-list{max-height:315px;overflow:auto;display:flex;flex-direction:column;gap:10px}.record-row{display:flex;gap:8px;align-items:stretch}.record-load{flex:1;text-align:left;background:#111827;border:1px solid #334155;justify-content:flex-start;display:block}.record-load div{display:flex;align-items:center;gap:7px}.record-load small{display:block;color:#94a3b8;margin-top:4px}.record-delete{padding:10px}.icon{width:18px;height:18px;display:inline-block;vertical-align:middle}.install-note{margin-top:16px;color:#94a3b8;font-size:13px;line-height:1.5}@media(max-width:980px){.header,.main-grid{display:block}.clock-card,.side-column{margin-top:22px}.form-grid{grid-template-columns:1fr 1fr}}@media(max-width:680px){.app-bg{padding:14px}h1{font-size:34px}.form-grid,.pause-row,.result-grid{grid-template-columns:1fr}.pause-title{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="app-bg">
+    <div class="app-container">
+      <div class="header">
+        <div>
+          <div class="badge">⏱ Live-Arbeitszeitrechner</div>
+          <h1>Arbeitszeitrechner Pro V2</h1>
+          <p>Berechnet Arbeitszeit, mehrere Pausen, automatische Pausenregel und Überstunden.</p>
+        </div>
+        <div class="card clock-card">
+          <div class="card-content clock-content">
+            <span class="text-blue">🕒</span>
+            <div><div class="muted small">Aktuelle Uhrzeit</div><div id="clockText" class="clock-text">--:--:--</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-grid">
+        <div class="card input-card"><div class="card-content">
+          <div class="form-grid">
+            <label><span>Datum</span><input id="dateInput" type="date" /></label>
+            <label><span>Arbeitsbeginn</span><input id="startInput" type="time" value="08:00" /></label>
+            <label><span>Arbeitsende</span><input id="endInput" type="time" /></label>
+            <div><span class="label-span">Live-Ende</span><button id="liveEndBtn" class="wide-button primary">Jetzt nutzen</button></div>
+          </div>
+
+          <div class="pause-box">
+            <div class="pause-title">
+              <div class="title-with-icon"><span class="text-amber">☕</span><h2>Pausen von bis</h2></div>
+              <button id="addPauseBtn" class="primary">＋ Pause hinzufügen</button>
+            </div>
+            <div id="pauseHint" class="hint">Keine manuelle Pause eingetragen. Wenn du mindestens 6 Stunden arbeitest, werden automatisch 30 Minuten abgezogen. Ab 9 Stunden werden mindestens 45 Minuten Pause berücksichtigt.</div>
+            <div id="pauseList" class="pause-list"></div>
+          </div>
+
+          <label class="note-label"><span>Notiz optional</span><input id="noteInput" placeholder="z. B. Homeoffice, Termin, früher Start" /></label>
+
+          <div class="actions">
+            <button id="saveBtn" class="save">💾 Tag speichern</button>
+            <button id="resetBtn" class="secondary">↺ Neuer Tag</button>
+            <button id="exportBtn" class="secondary">⬇ CSV exportieren</button>
+          </div>
+          <div class="install-note">Tipp: In Edge öffnen, dann oben rechts auf <b>...</b> → <b>Apps</b> → <b>Diese Website als App installieren</b>.</div>
+        </div></div>
+
+        <div class="side-column">
+          <div class="card"><div class="card-content">
+            <div class="status-row"><div id="statusDot" class="status-dot status-bad"></div><div><div class="muted small">Status</div><div id="statusText" class="status-text">Noch Arbeitszeit offen</div></div></div>
+            <div class="result-grid">
+              <div class="result-box"><div>Brutto</div><strong id="grossOut">0 Std. 00 Min.</strong></div>
+              <div class="result-box"><div>Netto</div><strong id="netOut">0 Std. 00 Min.</strong></div>
+              <div class="result-box"><div>Pause gesamt</div><strong id="pauseOut">0 Std. 00 Min.</strong></div>
+              <div class="result-box"><div>Überstunden</div><strong id="overtimeOut" class="negative">-7 Std. 42 Min.</strong></div>
+            </div>
+            <div class="info-box">
+              <div>Automatischer Pausenabzug: <b id="autoPauseOut">0 Std. 00 Min.</b></div>
+              <div>Manuelle Pausen: <b id="manualPauseOut">0 Std. 00 Min.</b></div>
+              <div>Zielzeit bei aktuellem Pausenstand: <b id="targetOut">--:--</b></div>
+            </div>
+          </div></div>
+
+          <div class="card"><div class="card-content">
+            <div class="title-with-icon"><span class="text-blue">📅</span><h2>Monatsübersicht</h2></div>
+            <div class="month-box"><div id="monthLabel">Saldo</div><strong id="monthOvertimeOut">0 Std. 00 Min.</strong></div>
+            <div id="recordsList" class="records-list"></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const TARGET_MINUTES = 7 * 60 + 42;
+const STORAGE_KEY = 'arbeitszeitrechner_pro_records_v3_html_full';
+let entry = { date: todayISO(), start: '08:00', end: '', pauses: [], note: '' };
+let records = [];
+let useLiveEnd = true;
+
+const $ = id => document.getElementById(id);
+function pad(n){ return String(n).padStart(2,'0'); }
+function todayISO(){ const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function monthKey(dateStr){ return (dateStr || todayISO()).slice(0,7); }
+function timeToMinutes(value){ if(!value || !value.includes(':')) return null; const [h,m] = value.split(':').map(Number); if(Number.isNaN(h)||Number.isNaN(m)) return null; return h*60+m; }
+function minutesToHHMM(minutes){ const sign = minutes < 0 ? '-' : ''; const abs = Math.abs(Math.round(minutes)); const h = Math.floor(abs/60); const m = abs%60; return `${sign}${h} Std. ${pad(m)} Min.`; }
+function minutesToClock(minutes){ const rounded = Math.round(minutes); const h = Math.floor(rounded/60)%24; const m = rounded%60; return `${pad(h)}:${pad(m)}`; }
+function diffMinutes(start,end){ if(start==null || end==null) return 0; let diff=end-start; if(diff<0) diff+=24*60; return diff; }
+function calculateAutoPause(grossWork, manualPause){ if(grossWork >= 9*60 && manualPause < 45) return 45-manualPause; if(grossWork >= 6*60 && manualPause < 30) return 30-manualPause; return 0; }
+function liveEnd(){ const n = new Date(); return `${pad(n.getHours())}:${pad(n.getMinutes())}`; }
+function makeId(){ return (crypto && crypto.randomUUID) ? crypto.randomUUID() : `pause-${Date.now()}-${Math.random().toString(16).slice(2)}`; }
+
+function syncEntryFromInputs(){ entry.date=$('dateInput').value || todayISO(); entry.start=$('startInput').value; entry.end=$('endInput').value; entry.note=$('noteInput').value; }
+function calculate(){
+  syncEntryFromInputs();
+  const effectiveEnd = entry.end || (useLiveEnd ? liveEnd() : '');
+  const startMin = timeToMinutes(entry.start);
+  const endMin = timeToMinutes(effectiveEnd);
+  const gross = diffMinutes(startMin,endMin);
+  const pauseItems = entry.pauses.map(p => ({...p, minutes: diffMinutes(timeToMinutes(p.from), timeToMinutes(p.to))}));
+  const manualPause = pauseItems.reduce((sum,p)=>sum+p.minutes,0);
+  const autoPause = calculateAutoPause(gross, manualPause);
+  const totalPause = manualPause + autoPause;
+  const net = Math.max(0, gross-totalPause);
+  const overtime = net - TARGET_MINUTES;
+  const finishTarget = startMin == null ? null : startMin + TARGET_MINUTES + totalPause;
+  return {gross,manualPause,autoPause,totalPause,net,overtime,finishTarget,pauseItems,effectiveEnd};
+}
+function render(){
+  const r = calculate();
+  $('grossOut').textContent = minutesToHHMM(r.gross);
+  $('netOut').textContent = minutesToHHMM(r.net);
+  $('pauseOut').textContent = minutesToHHMM(r.totalPause);
+  $('overtimeOut').textContent = minutesToHHMM(r.overtime);
+  $('overtimeOut').className = r.overtime >= 0 ? 'positive' : 'negative';
+  $('autoPauseOut').textContent = minutesToHHMM(r.autoPause);
+  $('manualPauseOut').textContent = minutesToHHMM(r.manualPause);
+  $('targetOut').textContent = r.finishTarget == null ? '--:--' : minutesToClock(r.finishTarget);
+  const dot = $('statusDot');
+  if(r.overtime >= 0){ $('statusText').textContent='Soll erreicht'; dot.className='status-dot status-good'; }
+  else if(r.net >= TARGET_MINUTES - 60){ $('statusText').textContent='Fast geschafft'; dot.className='status-dot status-warn'; }
+  else { $('statusText').textContent='Noch Arbeitszeit offen'; dot.className='status-dot status-bad'; }
+  $('pauseHint').style.display = entry.pauses.length ? 'none' : 'block';
+  $('liveEndBtn').className = `wide-button ${useLiveEnd && !entry.end ? 'primary' : 'secondary'}`;
+  renderPauses();
+  renderRecords();
+}
+function renderPauses(){
+  const list = $('pauseList'); list.innerHTML='';
+  entry.pauses.forEach((p,index)=>{
+    const row = document.createElement('div'); row.className='pause-row';
+    row.innerHTML = `<div class="pause-name">Pause ${index+1}</div><label><span>Von</span><input type="time" value="${p.from||''}" data-id="${p.id}" data-field="from"></label><label><span>Bis</span><input type="time" value="${p.to||''}" data-id="${p.id}" data-field="to"></label><button class="delete-button" data-delete="${p.id}">🗑</button>`;
+    list.appendChild(row);
+  });
+  list.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',e=>{ const id=e.target.dataset.id; const field=e.target.dataset.field; entry.pauses=entry.pauses.map(p=>p.id===id?{...p,[field]:e.target.value}:p); render(); }));
+  list.querySelectorAll('[data-delete]').forEach(btn=>btn.addEventListener('click',e=>{ entry.pauses=entry.pauses.filter(p=>p.id!==e.currentTarget.dataset.delete); render(); }));
+}
+function renderRecords(){
+  const currentMonth = monthKey($('dateInput').value || todayISO());
+  const monthRecords = records.filter(r=>monthKey(r.date)===currentMonth).sort((a,b)=>a.date.localeCompare(b.date));
+  const monthOvertime = monthRecords.reduce((sum,r)=>sum+(r.overtime||0),0);
+  $('monthLabel').textContent = `Saldo ${currentMonth}`;
+  $('monthOvertimeOut').textContent = minutesToHHMM(monthOvertime);
+  $('monthOvertimeOut').className = monthOvertime >= 0 ? 'positive' : 'negative';
+  const list = $('recordsList'); list.innerHTML='';
+  if(!monthRecords.length){ list.innerHTML='<div class="muted small">Noch keine Tage in diesem Monat gespeichert.</div>'; return; }
+  monthRecords.forEach(r=>{
+    const row = document.createElement('div'); row.className='record-row';
+    row.innerHTML = `<button class="record-load" data-load="${r.date}"><div>✅ <b>${r.date}</b></div><small>Netto ${minutesToHHMM(r.net)} | Saldo ${minutesToHHMM(r.overtime)}</small></button><button class="record-delete" data-remove="${r.date}">🗑</button>`;
+    list.appendChild(row);
+  });
+  list.querySelectorAll('[data-load]').forEach(btn=>btn.addEventListener('click',e=>loadRecord(e.currentTarget.dataset.load)));
+  list.querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',e=>{ records=records.filter(r=>r.date!==e.currentTarget.dataset.remove); saveStorage(); render(); }));
+}
+function saveStorage(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+function saveDay(){
+  const r = calculate();
+  const saved = { id: entry.date, ...entry, calculatedEnd: r.effectiveEnd, gross: r.gross, manualPause: r.manualPause, autoPause: r.autoPause, totalPause: r.totalPause, net: r.net, overtime: r.overtime, savedAt: new Date().toISOString() };
+  records = [saved, ...records.filter(x=>x.date!==entry.date)];
+  saveStorage(); render();
+}
+function loadRecord(date){
+  const r = records.find(x=>x.date===date); if(!r) return;
+  entry = { date: r.date, start: r.start, end: r.end || r.calculatedEnd || '', pauses: r.pauses || [], note: r.note || '' };
+  useLiveEnd = false;
+  fillInputs(); render();
+}
+function resetEntry(){ entry = { date: todayISO(), start:'08:00', end:'', pauses:[], note:'' }; useLiveEnd = true; fillInputs(); render(); }
+function exportCsv(){
+  const header=['Datum','Start','Ende','Brutto Minuten','Manuelle Pause','Auto Pause','Pause gesamt','Netto Minuten','Saldo Minuten','Notiz'];
+  const rows=records.map(r=>[r.date,r.start,r.end||r.calculatedEnd,r.gross,r.manualPause,r.autoPause,r.totalPause,r.net,r.overtime,r.note||'']);
+  const csv=[header,...rows].map(row=>row.map(v=>`"${String(v ?? '').replaceAll('"','""')}"`).join(';')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='Arbeitszeitrechner_Export.csv'; a.click(); URL.revokeObjectURL(url);
+}
+function fillInputs(){ $('dateInput').value=entry.date; $('startInput').value=entry.start; $('endInput').value=entry.end; $('noteInput').value=entry.note; }
+function init(){
+  try{ records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { records=[]; }
+  fillInputs();
+  ['dateInput','startInput','noteInput'].forEach(id=>$(id).addEventListener('input',render));
+  $('endInput').addEventListener('input',()=>{ useLiveEnd=false; render(); });
+  $('liveEndBtn').addEventListener('click',()=>{ entry.end=''; $('endInput').value=''; useLiveEnd=true; render(); });
+  $('addPauseBtn').addEventListener('click',()=>{ entry.pauses.push({id:makeId(),from:'',to:''}); render(); });
+  $('saveBtn').addEventListener('click',saveDay);
+  $('resetBtn').addEventListener('click',resetEntry);
+  $('exportBtn').addEventListener('click',exportCsv);
+  setInterval(()=>{ const n=new Date(); $('clockText').textContent=`${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}`; if(useLiveEnd) render(); }, 1000);
+  render();
+}
+init();
+</script>
+</body>
+</html>
