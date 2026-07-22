@@ -2,31 +2,23 @@ name: Build Windows App
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 jobs:
-  build-windows:
+  build:
     runs-on: windows-latest
 
     steps:
-      - name: Repository herunterladen
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Node.js installieren
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Abhängigkeiten installieren
-        run: npm install
+      - run: npm install
 
-      - name: Windows-App bauen
-        run: npm run dist
+      - run: npm run dist
 
-      - name: Ergebnis hochladen
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: Arbeitszeitrechner-Pro-V2-Windows
-          path: dist/*
+          name: Arbeitszeitrechner-Pro-V2
+          path: dist
