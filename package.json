@@ -4,12 +4,12 @@
   "description": "Arbeitszeitrechner Pro V2 als Windows-Desktop-App auf Basis einer HTML-Datei.",
   "author": "Denis Ackermann",
   "main": "main.js",
-  "scripts": {
-    "start": "electron .",
-    "dist": "electron-builder --win --publish never"
-    "dist:portable": "electron-builder --win portable",
-    "dist:installer": "electron-builder --win nsis"
-  },
+"scripts": {
+  "start": "electron .",
+  "dist": "electron-builder --win --publish never",
+  "dist:portable": "electron-builder --win portable",
+  "dist:installer": "electron-builder --win nsis"
+},
   "build": {
     "appId": "com.denisa.arbeitszeitrechnerpro.v2",
     "productName": "Arbeitszeitrechner Pro V2",
